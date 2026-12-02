@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import './App.css'
 
 function DaftarNama({ names }) {
@@ -21,14 +22,78 @@ function TombolAlert() {
   return <button onClick={handleClick}>Klik Saya</button>
 }
 
+function BadgeStatus() {
+  const [isLogin, setIsLogin] = useState(false)
+
+  {/* conditional rendering 1: Statement if / else --> sebelum return*/}
+//   if (isLogin) {
+//   return <span>Sudah login</span>
+//      }
+//   return <span>Belum Login</span>
+  
+  return (
+    <div style={{ marginTop: '16px' }}>
+      <h2>Status Login</h2>
+      <span
+        style={{
+          padding: '4px 10px',
+          borderRadius: '6px',
+          color: '#fff',
+          backgroundColor: isLogin ? '#16a34a' : '#dc2626',
+          marginRight: '10px',
+        }}
+      >
+        {isLogin ? 'Sudah login' : 'Belum Login'}
+      </span>
+      {/* conditional rendering 2: Ternary Operator -> langsung di dalam JSX:*/}
+      <button onClick={() => setIsLogin((prev) => !prev)}>
+        {isLogin ? 'Logout' : 'Login'}
+      </button>
+    </div>
+  )
+}
+
+function UserCard() {
+  const [user, setUser] = useState({
+    nama: 'Rayan Sudah Dewasa',
+    email: 'rayan@example.com',
+  })
+
+  const ubahNama = () => {
+    setUser((prev) => ({
+      ...prev,
+      nama: 'Rayun Sudah Dewasa',
+    }))
+  }
+
+  return (
+    <div
+      style={{
+        margin: '16px auto',
+        padding: '16px',
+        border: '1px solid #ccc',
+        borderRadius: '8px',
+        maxWidth: '320px',
+      }}
+    >
+      <h2>Card User</h2>
+      <p><strong>Nama:</strong> {user.nama}</p>
+      <p><strong>Email:</strong> {user.email}</p>
+      <button onClick={ubahNama}>Ubah Nama Saja</button>
+    </div>
+  )
+}
+
 function App() {
-  const daftarNama = ['Rayan', 'Rayun', 'Yusup', 'Ucup', 'Rara']
+  const daftarNama = ['Budi', 'Siti', 'Andi', 'Rina', 'Dewi']
 
   return (
     <main style={{ padding: '24px', fontFamily: 'sans-serif' }}>
       <h1>React Test</h1>
       <TombolAlert />
       <DaftarNama names={daftarNama} />
+      <BadgeStatus />
+      <UserCard />
     </main>
   )
 }

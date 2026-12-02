@@ -5,6 +5,7 @@
 ![Component&EventHandling](public/images/image.png)
 ![Component&EventHandling](public/images/alert.png)
  
+
 ### State
 ## 1. component bagde & state - conditional rendering
 - "Sudah login" if isLogin true, "Belum Login" if isLogin false. Jelaskan minimal dua cara conditional rendering
@@ -13,4 +14,14 @@
 
 ![StateReact](public/images/imageb.png)
 ![StateReact](public/images/imagea.png)
+
+
+### Effect  Props
+## 1. side effect
+- useEffect untuk mengubah document title saat komponen pertama kali di render
+## 2. Props
+-  komponen induk mengirim nama ke komponen anak melalui props untuk ditampilkan
+
+![StateReact](public/images/effect&props.png)
+ 
  

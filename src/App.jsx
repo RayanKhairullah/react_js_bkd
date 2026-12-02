@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 function DaftarNama({ names }) {
@@ -84,12 +84,25 @@ function UserCard() {
   )
 }
 
+function SapaPengguna({ nama }) {
+  return (
+    <p>
+      Halo, <strong>{nama}</strong>! (dikirim melalui props)
+    </p>
+  )
+}
+
 function App() {
   const daftarNama = ['Budi', 'Siti', 'Andi', 'Rina', 'Dewi']
+
+  useEffect(() => {
+    document.title = 'React Test - BKD Bengkulu'
+  }, [])
 
   return (
     <main style={{ padding: '24px', fontFamily: 'sans-serif' }}>
       <h1>React Test</h1>
+      <SapaPengguna nama="Rayan" />
       <TombolAlert />
       <DaftarNama names={daftarNama} />
       <BadgeStatus />
